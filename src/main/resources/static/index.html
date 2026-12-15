@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f3ed">
+  <meta name="description" content="Lên kế hoạch đi chơi Hà Nội cùng AI Trip Planner">
+  <title>AI Trip Planner — Lên kế hoạch đi chơi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="/assets/app.css">
+  <script defer src="/assets/app.js"></script>
+  <script async src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" onload="window.dispatchEvent(new Event('leaflet-ready'))"></script>
+</head>
+<body>
+  <div class="announcement"><span class="announcement-dot"></span> Một ngày đáng nhớ bắt đầu từ một kế hoạch hay <span aria-hidden="true">✦</span></div>
+  <header class="site-header">
+    <a class="brand" href="#" data-page="home" aria-label="AI Trip Planner - Trang chủ">
+      <span class="brand-mark" aria-hidden="true">✳</span>
+      <span>ai trip<span class="brand-accent">planner</span><small>ĐI CHƠI THEO CÁCH CỦA BẠN</small></span>
+    </a>
+    <button class="mobile-menu-button" type="button" aria-label="Mở menu" aria-expanded="false">☰</button>
+    <nav class="main-nav" aria-label="Điều hướng chính">
+      <button class="nav-link active" type="button" data-page="home">Khám phá</button>
+      <button class="nav-link" type="button" data-page="places">Kho địa điểm</button>
+      <button class="nav-link" type="button" data-page="bucket">Giỏ hành trình <span class="nav-count" id="bucket-count">0</span></button>
+      <button class="nav-link" type="button" data-page="itinerary">Lịch trình AI</button>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-button" type="button" data-action="open-account" aria-label="Tài khoản">♙</button>
+      <button class="button button-outline button-small" type="button" data-action="open-account" id="account-label">Đăng nhập</button>
+    </div>
+  </header>
+
+  <main id="app" class="app-shell" tabindex="-1">
+    <div class="loading-state"><span class="spinner"></span><span>Đang chuẩn bị hành trình của bạn...</span></div>
+  </main>
+
+  <footer class="site-footer">
+    <a class="brand brand-footer" href="#" data-page="home"><span class="brand-mark" aria-hidden="true">✳</span><span>ai trip<span class="brand-accent">planner</span><small>ĐI CHƠI THEO CÁCH CỦA BẠN</small></span></a>
+    <span>Chậm lại một chút, khám phá nhiều hơn.</span>
+    <span class="footer-credit">Bản đồ © OpenStreetMap contributors</span>
+  </footer>
+
+  <dialog id="assistant-dialog" class="app-dialog assistant-dialog" aria-labelledby="assistant-title">
+    <div class="dialog-heading">
+      <div class="assistant-avatar" aria-hidden="true">✦</div>
+      <div><p class="eyebrow">TRỢ LÝ HÀNH TRÌNH</p><h2 id="assistant-title">Cùng lên lịch thật vui nhé</h2><p class="muted">AI chỉ sắp xếp các địa điểm có thật trong hành trình của bạn.</p></div>
+      <button class="dialog-close" type="button" data-action="close-dialog" aria-label="Đóng">×</button>
+    </div>
+    <div class="assistant-messages" id="assistant-messages" aria-live="polite">
+      <div class="chat-bubble assistant-bubble">Mình có thể sắp xếp thứ tự các điểm hoặc tìm thêm/bớt điểm phù hợp trên cung đường. Bạn muốn bắt đầu từ đâu?</div>
+    </div>
+    <div class="quick-prompts">
+      <button type="button" class="prompt-chip" data-action="assistant-optimize">✦ Tối ưu lịch trình</button>
+      <button type="button" class="prompt-chip" data-action="assistant-suggest">＋ Gợi ý thêm / bớt điểm</button>
+      <button type="button" class="prompt-chip" data-action="assistant-tips">☀ Mẹo đi chơi cuối tuần</button>
+    </div>
+    <form id="assistant-form" class="assistant-composer">
+      <label class="sr-only" for="assistant-input">Nhắn với trợ lý</label>
+      <input id="assistant-input" name="message" maxlength="300" placeholder="Ví dụ: gợi ý thêm một quán cà phê..." autocomplete="off">
+      <button class="button button-primary button-small" type="submit">Gửi <span aria-hidden="true">↗</span></button>
+    </form>
+    <p class="assistant-capability">Trợ lý dùng thao tác tối ưu và gợi ý điểm hiện có; chat tự do chưa được bật.</p>
+  </dialog>
+
+  <dialog id="detail-dialog" class="app-dialog detail-dialog" aria-labelledby="detail-title">
+    <div id="detail-content"></div>
+  </dialog>
+
+  <dialog id="account-dialog" class="app-dialog account-dialog" aria-labelledby="account-title">
+    <div id="account-content"></div>
+  </dialog>
+
+  <dialog id="custom-place-dialog" class="app-dialog custom-place-dialog" aria-labelledby="custom-place-title">
+    <div id="custom-place-content"></div>
+  </dialog>
+
+  <dialog id="share-dialog" class="app-dialog share-dialog" aria-labelledby="share-title">
+    <div class="dialog-inner">
+      <div class="panel-heading">
+        <div><p class="eyebrow">CHIA SẺ KẾ HOẠCH ĐÃ CHỐT</p><h2 id="share-title">Gửi lịch trình cho bạn đồng hành</h2><p>Ai có liên kết đều xem được các điểm dừng và tọa độ xuất phát trên bản đồ. Ghi chú riêng, tài khoản và gợi ý AI không được chia sẻ. Bạn có thể thu hồi liên kết bất cứ lúc nào.</p></div>
+        <button class="dialog-close" type="button" data-action="close-dialog" aria-label="Đóng">×</button>
+      </div>
+      <label class="field-label" for="share-url">Liên kết công khai</label>
+      <input id="share-url" class="share-url-input" type="url" readonly>
+      <div class="dialog-actions">
+        <button class="button button-outline" type="button" data-action="close-dialog">Đóng</button>
+        <button class="button button-outline" type="button" data-action="revoke-share-link">Thu hồi link</button>
+        <button class="button button-primary" type="button" data-action="copy-share-url">Sao chép liên kết</button>
+      </div>
+    </div>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

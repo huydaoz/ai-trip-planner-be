@@ -75,7 +75,14 @@ public class ApiSecurityConfiguration {
                         .accessDeniedHandler(accessDeniedHandler))
                 .authorizeHttpRequests(authorize -> authorize
                         .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
+                        .requestMatchers("/", "/index.html", "/assets/**", "/favicon.ico").permitAll()
+                        .requestMatchers("/swagger-ui.html", "/swagger-ui/**", "/v3/api-docs/**").permitAll()
                         .requestMatchers(HttpMethod.POST, "/api/v1/auth/**").permitAll()
+                        .requestMatchers(HttpMethod.GET, "/api/v1/places", "/api/v1/places/**").permitAll()
+                        .requestMatchers(HttpMethod.GET, "/api/v1/shared-trips/**").permitAll()
+                        .requestMatchers(HttpMethod.POST, "/api/v1/trip-bucket/sync").authenticated()
+                        .requestMatchers("/api/v1/trip-bucket", "/api/v1/trip-bucket/**").permitAll()
+                        .requestMatchers("/api/v1/trips", "/api/v1/trips/**").permitAll()
                         .requestMatchers("/error").permitAll()
                         .anyRequest().authenticated())
                 .httpBasic(AbstractHttpConfigurer::disable)
@@ -94,7 +101,7 @@ public class ApiSecurityConfiguration {
                 .filter(origin -> !origin.isEmpty())
                 .toList());
         configuration.setAllowedMethods(List.of("GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"));
-        configuration.setAllowedHeaders(List.of("Authorization", "Content-Type"));
+        configuration.setAllowedHeaders(List.of("Authorization", "Content-Type", "X-Session-Key"));
         configuration.setAllowCredentials(false);
         configuration.setMaxAge(3600L);
 
