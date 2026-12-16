@@ -33,9 +33,13 @@ due to OpenStreetMap contributors (ODbL). OSM object IDs are recorded in each
 place description. Visit durations and prices in VND are planning estimates;
 opening times are deliberately `NULL` until verified.
 
-The bundled UI is available at `http://localhost:8080/`; interactive API
-documentation is at `http://localhost:8080/swagger-ui/index.html`, with the
-OpenAPI document at `/v3/api-docs`.
+The standalone frontend is in [frontend/](frontend/). Run it with `cd frontend
+&& npm install && npm run dev`; Vite proxies `/api` to `http://localhost:8080`
+for local development. Set `VITE_API_BASE_URL` to the backend origin when
+building a separately hosted frontend, and set the backend's
+`CORS_ALLOWED_ORIGINS` to that frontend origin. The interactive API
+documentation remains at `http://localhost:8080/swagger-ui/index.html`, with
+the OpenAPI document at `/v3/api-docs`.
 
 ## Authentication API
 

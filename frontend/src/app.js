@@ -1,4 +1,5 @@
-const API_ROOT = "/api/v1";
+const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || "").replace(/\/+$/, "");
+const API_ROOT = `${API_BASE_URL}/api/v1`;
 const SESSION_KEY_STORAGE = "aitripplanner.sessionKey";
 const AUTH_STORAGE = "aitripplanner.auth";
 const TRIP_STORAGE = "aitripplanner.currentTripId";
@@ -216,7 +217,19 @@ function renderHome() {
         </div>
         <div class="hero-note"><span aria-hidden="true">✦</span> Đi vài tiếng cuối tuần hay du lịch ngắn ngày đều được</div>
       </div>
-      <div class="hero-illustration" aria-hidden="true">⛩</div>
+      <div class="hero-visual" aria-hidden="true">
+        <div class="hero-sun"></div>
+        <div class="hero-route-card">
+          <div class="route-card-heading"><span>MỘT NGÀY Ở HÀ NỘI</span><span class="route-card-count">03 điểm</span></div>
+          <div class="route-map-art">
+            <svg viewBox="0 0 360 180" role="presentation"><path class="route-street" d="M-12 42 C54 54 68 13 126 36 S204 88 250 62 325 40 376 70M-18 126 C42 101 68 146 123 119S205 74 245 110 317 146 378 115M70 -10 C85 35 62 67 92 100S121 142 110 190M271 -10 C246 31 277 68 251 91S233 140 271 190"/><path class="route-line" d="M90 128 C112 104 135 104 157 83 S202 59 226 70 245 92 267 44"/></svg>
+            <span class="route-pin route-pin-one">01</span><span class="route-pin route-pin-two">02</span><span class="route-pin route-pin-three">03</span>
+            <span class="route-lake"></span><span class="route-map-caption">HỒ HOÀN KIẾM</span>
+          </div>
+          <div class="route-card-footer"><div><strong>08:30 — 15:00</strong><span>Một lịch trình vừa vặn</span></div><span class="route-weather">☀ <b>26°</b></span></div>
+        </div>
+        <div class="hero-sticker"><span>✦</span><div><strong>Đi theo nhịp riêng</strong><small>AI gợi ý · bạn quyết định</small></div></div>
+      </div>
     </section>
     <form class="home-search" id="home-search-form">
       <div class="field"><label for="home-query">Bạn muốn khám phá gì?</label><input id="home-query" name="query" placeholder="Phở, cà phê, điểm check-in..." value="${escapeHtml(state.query)}"></div>
