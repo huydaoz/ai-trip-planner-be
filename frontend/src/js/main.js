@@ -20,6 +20,7 @@ import { render as renderPlaces } from './pages/places.js';
 import { render as renderBucket } from './pages/bucket.js';
 import { render as renderItinerary } from './pages/itinerary.js';
 import { render as renderAccount } from './pages/account.js';
+import { render as renderAdmin, adminGuard } from './pages/admin.js';
 
 // ---- Global State ----
 const appState = {
@@ -34,7 +35,9 @@ const routes = {
   '/places': renderPlaces,
   '/bucket': renderBucket,
   '/trips/:id': renderItinerary,
-  '/account': renderAccount
+  '/account': renderAccount,
+  '/admin': renderAdmin,
+  '/admin/*': renderAdmin
 };
 
 // ---- Initialize Routing ----
@@ -44,6 +47,11 @@ Object.entries(routes).forEach(([path, renderFn]) => {
 
 // Navigation guards
 Router.beforeEach(async ({ path }) => {
+  // Admin routes - require ADMIN role
+  if (path.startsWith('/admin')) {
+    return adminGuard();
+  }
+
   // Check auth for protected routes
   const protectedRoutes = ['/bucket', '/trips', '/account'];
   const isProtected = protectedRoutes.some(r => path.startsWith(r));
