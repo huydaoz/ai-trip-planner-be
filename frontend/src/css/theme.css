@@ -1,0 +1,321 @@
+/* ==========================================================================
+   AI Trip Planner - SoftUI Design System
+   Color palette, design tokens, and theme configuration
+   Inspired by DL_SoftUI_Dashboard
+   ========================================================================== */
+
+:root {
+  /* ---- Base Colors (Light Theme - Default) ---- */
+  --canvas: #e8ece9;
+  --surface: #f0f3f1;
+  --surface-hover: #e4e8e6;
+  --surface-pressed: #d8ddd9;
+  --ink: #1a221f;
+  --ink-muted: #5a6a64;
+  --ink-subtle: #8a9a93;
+
+  /* ---- Accent Colors (Teal - Default) ---- */
+  --accent: #2a7f7a;
+  --accent-hover: #236662;
+  --accent-pressed: #1d4d4a;
+  --accent-light: #e8f4f3;
+  --accent-glow: #2a7f7a40;
+
+  /* ---- Semantic Colors ---- */
+  --info-bg: #e8f4fd;
+  --info-ink: #1d5aa6;
+  --info-rim: #2a7f7a33;
+
+  --success-bg: #e8f7ed;
+  --success-ink: #1a7f3a;
+  --success-rim: #2a7f7a33;
+
+  --warning-bg: #fff8e8;
+  --warning-ink: #a6701d;
+  --warning-rim: #d4a82a33;
+
+  --danger-bg: #fde8e8;
+  --danger-ink: #a61d1d;
+  --danger-rim: #d42a2a33;
+
+  /* ---- 3D Effects (Glass/Soft UI) ---- */
+  --edge-direction: to bottom right;
+
+  --raised-face: linear-gradient(var(--edge-direction), #ffffffcc, #ffffff44);
+  --raised-background: linear-gradient(var(--edge-direction), #f8fafa, #e8ece9);
+  --raised-shadow: 0 2px 4px #00000014, 0 8px 16px #0000000d, 0 16px 32px #00000008;
+
+  --recessed-face: linear-gradient(var(--edge-direction), #d8ddd9, #e8ece9);
+  --recessed-background: linear-gradient(var(--edge-direction), #e0e4e2, #eef1ef);
+  --recessed-shadow: inset 0 2px 4px #ffffff88, inset 0 -2px 4px #00000014;
+
+  --frame-shadow: 0 1px 2px #00000014, 0 4px 8px #0000000d;
+  --button-shadow: 0 1px 2px #0000001a, 0 4px 8px #00000014;
+  --button-shadow-hover: 0 2px 4px #0000001f, 0 8px 16px #0000001a;
+  --button-shadow-active: inset 0 2px 4px #00000026;
+  --overlay-shadow: 0 4px 12px #00000026, 0 16px 32px #0000001f;
+  --well-shadow: inset 0 2px 4px #00000014, inset 0 8px 16px #0000000d;
+
+  --inset-shadow: inset 0 1px 2px #ffffff88, inset 0 -1px 2px #00000014;
+  --focus-glow: 0 0 0 3px var(--accent-glow);
+  --form-focus: var(--accent);
+
+  /* ---- Gradients ---- */
+  --gradient-primary: linear-gradient(135deg, var(--accent) 0%, #1a9c96 100%);
+  --gradient-secondary: linear-gradient(135deg, #3a9f9a 0%, var(--accent) 100%);
+  --gradient-hero: linear-gradient(145deg, #f0f3f1 0%, #e8ece9 50%, #d8ddd9 100%);
+  --gradient-card: linear-gradient(145deg, #ffffffee 0%, #f0f3f1 100%);
+
+  /* ---- Typography ---- */
+  --font-sans: "Inter", "Noto Sans Vietnamese", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", "Fira Code", monospace;
+
+  --text-xs: 0.7rem;
+  --text-sm: 0.8125rem;
+  --text-base: 0.9375rem;
+  --text-lg: 1.0625rem;
+  --text-xl: 1.25rem;
+  --text-2xl: 1.5rem;
+  --text-3xl: 1.875rem;
+  --text-4xl: 2.25rem;
+
+  --leading-tight: 1.2;
+  --leading-normal: 1.5;
+  --leading-relaxed: 1.625;
+
+  --font-normal: 400;
+  --font-medium: 500;
+  --font-semibold: 600;
+  --font-bold: 700;
+
+  /* ---- Spacing ---- */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+
+  /* ---- Border Radius ---- */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 18px;
+  --radius-2xl: 24px;
+  --radius-full: 9999px;
+
+  /* ---- Transitions ---- */
+  --duration-fast: 120ms;
+  --duration-normal: 200ms;
+  --duration-slow: 320ms;
+  --duration-slower: 480ms;
+
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-in: cubic-bezier(0.4, 0, 1, 1);
+  --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* ---- Z-Index ---- */
+  --z-dropdown: 100;
+  --z-sticky: 200;
+  --z-modal: 300;
+  --z-popover: 400;
+  --z-toast: 500;
+  --z-tooltip: 600;
+
+  /* ---- Layout ---- */
+  --header-height: 64px;
+  --nav-width: 280px;
+  --nav-collapsed-width: 72px;
+
+  /* ---- Theme Icon Rotation ---- */
+  --theme-icon-turn: -26deg;
+}
+
+/* ==========================================================================
+   Dark Theme
+   ========================================================================== */
+[data-theme="dark"] {
+  --canvas: #0d1110;
+  --surface: #141a18;
+  --surface-hover: #1a221f;
+  --surface-pressed: #0f1513;
+  --ink: #e8f0ec;
+  --ink-muted: #9ab0a8;
+  --ink-subtle: #6a7a73;
+
+  --accent: #4adee0;
+  --accent-hover: #5af0f4;
+  --accent-pressed: #3ac8ca;
+  --accent-light: #1a3a38;
+  --accent-glow: #4adee040;
+
+  --info-bg: #1a2a3a;
+  --info-ink: #6ab0f0;
+  --info-rim: #4adee033;
+
+  --success-bg: #1a2a1a;
+  --success-ink: #6af08a;
+  --success-rim: #4adee033;
+
+  --warning-bg: #2a2414;
+  --warning-ink: #f0c06a;
+  --warning-rim: #e0c84a33;
+
+  --danger-bg: #2a1414;
+  --danger-ink: #f06a6a;
+  --danger-rim: #e04a4a33;
+
+  --raised-face: linear-gradient(var(--edge-direction), #1e2624, #141a18);
+  --raised-background: linear-gradient(var(--edge-direction), #1a221f, #0d1110);
+  --raised-shadow: 0 2px 4px #00000044, 0 8px 16px #00000033, 0 16px 32px #00000026;
+
+  --recessed-face: linear-gradient(var(--edge-direction), #0f1513, #141a18);
+  --recessed-background: linear-gradient(var(--edge-direction), #101816, #1a221f);
+  --recessed-shadow: inset 0 2px 4px #00000044, inset 0 -2px 4px #ffffff0d;
+
+  --frame-shadow: 0 1px 2px #00000044, 0 4px 8px #00000033;
+  --button-shadow: 0 1px 2px #0000004d, 0 4px 8px #00000033;
+  --button-shadow-hover: 0 2px 4px #0000005c, 0 8px 16px #00000044;
+  --button-shadow-active: inset 0 2px 4px #0000005c;
+  --overlay-shadow: 0 4px 12px #0000005c, 0 16px 32px #00000044;
+  --well-shadow: inset 0 2px 4px #00000044, inset 0 8px 16px #00000033;
+
+  --inset-shadow: inset 0 1px 2px #ffffff0d, inset 0 -1px 2px #00000044;
+  --focus-glow: 0 0 0 3px var(--accent-glow);
+  --form-focus: var(--accent);
+
+  --gradient-primary: linear-gradient(135deg, var(--accent) 0%, #3ac8ca 100%);
+  --gradient-secondary: linear-gradient(135deg, #5af0f4 0%, var(--accent) 100%);
+  --gradient-hero: linear-gradient(145deg, #141a18 0%, #0d1110 50%, #080b0a 100%);
+  --gradient-card: linear-gradient(145deg, #1a221f 0%, #141a18 100%);
+
+  --theme-icon-turn: 26deg;
+}
+
+/* ==========================================================================
+   Accent Variants
+   ========================================================================== */
+[data-accent="cyan"] {
+  --accent: #0ea5a5;
+  --accent-hover: #0db8b8;
+  --accent-pressed: #0c8a8a;
+  --accent-light: #e8fafa;
+  --accent-glow: #0ea5a540;
+}
+
+[data-accent="cyan"][data-theme="dark"] {
+  --accent: #22d3d3;
+  --accent-hover: #3aeaea;
+  --accent-pressed: #1abbbb;
+  --accent-light: #1a3a3a;
+  --accent-glow: #22d3d340;
+}
+
+[data-accent="violet"] {
+  --accent: #7c3aed;
+  --accent-hover: #8b5cf6;
+  --accent-pressed: #6d28d9;
+  --accent-light: #f3efff;
+  --accent-glow: #7c3aed40;
+}
+
+[data-accent="violet"][data-theme="dark"] {
+  --accent: #a78bfa;
+  --accent-hover: #c4b5fd;
+  --accent-pressed: #8b5cf6;
+  --accent-light: #2a1a3a;
+  --accent-glow: #a78bfa40;
+}
+
+[data-accent="amber"] {
+  --accent: #d97706;
+  --accent-hover: #f59e0b;
+  --accent-pressed: #b45309;
+  --accent-light: #fffbeb;
+  --accent-glow: #d9770640;
+}
+
+[data-accent="amber"][data-theme="dark"] {
+  --accent: #fbbf24;
+  --accent-hover: #fcd34d;
+  --accent-pressed: #f59e0b;
+  --accent-light: #3a2a0a;
+  --accent-glow: #fbbf2440;
+}
+
+[data-accent="rose"] {
+  --accent: #e11d48;
+  --accent-hover: #f43f5e;
+  --accent-pressed: #be123c;
+  --accent-light: #fff1f2;
+  --accent-glow: #e11d4840;
+}
+
+[data-accent="rose"][data-theme="dark"] {
+  --accent: #fb7185;
+  --accent-hover: #fda4af;
+  --accent-pressed: #f43f5e;
+  --accent-light: #3a1a1f;
+  --accent-glow: #fb718540;
+}
+
+/* ==========================================================================
+   Reduced Motion
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast: 0ms;
+    --duration-normal: 0ms;
+    --duration-slow: 0ms;
+    --duration-slower: 0ms;
+  }
+}
+
+[data-motion="reduced"] {
+  --duration-fast: 0ms;
+  --duration-normal: 0ms;
+  --duration-slow: 0ms;
+  --duration-slower: 0ms;
+}
+
+/* ==========================================================================
+   High Contrast Mode
+   ========================================================================== */
+@media (forced-colors: active) {
+  :root {
+    --accent: CanvasText;
+    --accent-hover: CanvasText;
+    --accent-pressed: CanvasText;
+    --accent-glow: transparent;
+    --focus-glow: 0 0 0 3px Highlight;
+    --form-focus: Highlight;
+    --raised-shadow: 0 0 0 1px CanvasText;
+    --recessed-shadow: inset 0 0 0 1px CanvasText;
+    --frame-shadow: 0 0 0 1px CanvasText;
+    --button-shadow: 0 0 0 1px CanvasText;
+    --overlay-shadow: 0 0 0 1px CanvasText;
+  }
+}
+
+/* ==========================================================================
+   Print Styles
+   ========================================================================== */
+@media print {
+  :root {
+    --duration-fast: 0ms;
+    --duration-normal: 0ms;
+    --duration-slow: 0ms;
+    --duration-slower: 0ms;
+  }
+
+  .no-print,
+  .fx-ripple,
+  .fx-counter-trail {
+    display: none !important;
+  }
+}

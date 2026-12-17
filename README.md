@@ -1,7 +1,16 @@
-# AI Trip Planner Backend
+# AI Trip Planner
 
-Spring Boot 3.5 / Java 21 backend, PostgreSQL, Flyway migrations, and stateless
-JWT authentication. The core product ERD is in [docs/erd.md](docs/erd.md).
+Spring Boot 3.5 / Java 21 backend with integrated frontend (Vite + Vanilla JS), PostgreSQL, Flyway migrations, and stateless JWT authentication. The core product ERD is in [docs/erd.md](docs/erd.md).
+
+## Features
+
+- **Authentication**: JWT access/refresh tokens with rotation, guest sessions
+- **Places**: Search 30+ seeded Hanoi places (landmarks, food, cafes, entertainment) + custom places
+- **Trip Buckets**: Guest & user buckets with must-visit flags, notes, drag-drop reorder
+- **AI Planning**: Gemini-powered stop ordering & add/remove suggestions with Vietnamese reasons
+- **Itinerary**: Deterministic scheduling (Haversine + opening hours), timeline, Google Maps route
+- **Sharing**: Public read-only links for finalized trips
+- **Frontend**: SoftUI Dashboard design system with animations, dark/light themes, PWA support
 
 ## Run with Docker Compose
 
@@ -17,7 +26,11 @@ JWT authentication. The core product ERD is in [docs/erd.md](docs/erd.md).
    ```
 
    Put the resulting value in `.env` as `JWT_SECRET`. Do not commit `.env`.
-3. Start the application and database:
+3. (Optional) Add Google Maps API key to `frontend/.env`:
+   ```
+   VITE_GOOGLE_MAPS_API_KEY=your_key_here
+   ```
+4. Start the application and database:
 
    ```powershell
    docker compose up --build
@@ -227,13 +240,73 @@ curl -X POST http://localhost:8080/api/v1/trips/<trip-id>/finalize \
   -H "Authorization: Bearer <access-token>"
 ```
 
-## Local development
+## Local Development
 
+### Backend Only
 Set `DB_PASSWORD` and `JWT_SECRET` in the process environment, ensure PostgreSQL
 is available at `DB_URL`, then run with the included Maven Wrapper:
 
 ```powershell
 .\mvnw.cmd spring-boot:run
+```
+
+The database defaults target localhost:5432. Access token lifetime defaults to
+15 minutes and refresh token lifetime to 7 days; both can be configured using
+the `JWT_ACCESS_TOKEN_TTL` and `JWT_REFRESH_TOKEN_TTL` environment variables.
+
+### Full Stack (Frontend + Backend)
+
+1. Start PostgreSQL (Docker):
+   ```bash
+   docker compose up -d db
+   ```
+
+2. Start backend:
+   ```bash
+   .\mvnw.cmd spring-boot:run
+   ```
+
+3. In a separate terminal, start frontend dev server:
+   ```bash
+   cd frontend
+   cp .env.example .env
+   # Edit .env with your Google Maps API key
+   npm install
+   npm run dev
+   ```
+
+   Frontend runs at `http://localhost:5173`, proxies `/api` to `http://localhost:8080`.
+
+### Project Structure
+```
+ai-trip-planner-be/
+├── backend/                 # Spring Boot application
+│   ├── src/main/java/...    # Domain-driven packages (auth, bucket, place, trip, user)
+│   ├── src/main/resources/
+│   │   ├── db/migration/    # Flyway SQL migrations (V1-V4)
+│   │   ├── static/          # Built frontend assets (copied by maven-resources-plugin)
+│   │   └── application.yml
+│   └── pom.xml
+├── frontend/                # Vite + Vanilla JS SPA
+│   ├── src/
+│   │   ├── css/             # Design system (theme, motion, components, layout, pages)
+│   │   ├── js/
+│   │   │   ├── api.js       # API client with auth refresh
+│   │   │   ├── router.js    # SPA router with page transitions
+│   │   │   ├── theme.js     # Theme manager (dark/light, accents)
+│   │   │   ├── motion.js    # Animation engine (WAAPI)
+│   │   │   ├── components.js # Reusable UI components
+│   │   │   ├── maps.js      # Google Maps integration
+│   │   │   ├── main.js      # App entry point
+│   │   │   └── pages/       # Page components (dashboard, places, bucket, itinerary, account)
+│   │   └── assets/
+│   ├── index.html
+│   ├── package.json
+│   ├── vite.config.js
+│   └── .env.example
+├── docker-compose.yml
+├── .env.example
+└── README.md
 ```
 
 The database defaults target localhost:5432. Access token lifetime defaults to

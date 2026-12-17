@@ -1,14 +1,32 @@
 {
   "name": "ai-trip-planner-frontend",
-  "private": true,
   "version": "1.0.0",
+  "description": "AI Trip Planner Frontend - SoftUI Dashboard with Google Maps",
   "type": "module",
   "scripts": {
-    "dev": "vite --host 0.0.0.0",
+    "dev": "vite --host",
     "build": "vite build",
-    "preview": "vite preview --host 0.0.0.0"
+    "preview": "vite preview",
+    "lint": "eslint src --ext .js",
+    "format": "prettier --write src/**/*.{js,css,html,json}"
+  },
+  "dependencies": {
+    "@googlemaps/markerclusterer": "^2.5.3"
   },
   "devDependencies": {
-    "vite": "^6.4.1"
-  }
+    "vite": "^5.4.0",
+    "vite-plugin-pwa": "^0.20.0",
+    "workbox-window": "^7.1.0",
+    "eslint": "^8.57.0",
+    "prettier": "^3.3.0",
+    "@eslint/js": "^9.0.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "browserslist": [
+    "last 2 versions",
+    "not dead",
+    "not op_mini all"
+  ]
 }

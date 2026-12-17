@@ -168,8 +168,8 @@ public class TripSuggestionDecisionService {
             PlaceEntity place,
             TripPlanOverrideAction action
     ) {
-        TripPlanOverrideId id = new TripPlanOverrideId(trip.getId(), place.getId());
-        overrideRepository.findById(id).ifPresentOrElse(
+        UUID id = UUID.randomUUID(); // Use random UUID as primary key
+        overrideRepository.findByTripIdAndPlaceId(trip.getId(), place.getId()).ifPresentOrElse(
                 existing -> existing.changeAction(action, Instant.now()),
                 () -> overrideRepository.save(new TripPlanOverrideEntity(trip, place, action, Instant.now()))
         );

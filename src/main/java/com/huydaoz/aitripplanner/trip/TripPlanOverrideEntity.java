@@ -1,38 +1,42 @@
 package com.huydaoz.aitripplanner.trip;
 
 import com.huydaoz.aitripplanner.place.PlaceEntity;
-import jakarta.persistence.EmbeddedId;
+import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
 import jakarta.persistence.FetchType;
-import jakarta.persistence.Column;
+import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
-import jakarta.persistence.MapsId;
 import jakarta.persistence.Table;
 import java.time.Instant;
+import java.util.UUID;
 
 @Entity
-@Table(name = "trip_place_overrides")
+@Table(name = "trip_plan_overrides")
 public class TripPlanOverrideEntity {
 
-    @EmbeddedId
-    private TripPlanOverrideId id;
+    @Id
+    private UUID id;
 
-    @MapsId("tripId")
-    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "trip_id", nullable = false)
     private TripEntity trip;
 
-    @MapsId("placeId")
-    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "place_id", nullable = false)
     private PlaceEntity place;
 
     @Enumerated(EnumType.STRING)
-    @Column(nullable = false, length = 10)
+    @Column(name = "action", nullable = false, length = 20)
     private TripPlanOverrideAction action;
+
+    @Column(name = "must_visit")
+    private Boolean mustVisit;
+
+    @Column(name = "note", length = 1000)
+    private String note;
 
     @Column(name = "created_at", nullable = false)
     private Instant createdAt;
@@ -41,19 +45,38 @@ public class TripPlanOverrideEntity {
     }
 
     public TripPlanOverrideEntity(
+            UUID id,
             TripEntity trip,
             PlaceEntity place,
             TripPlanOverrideAction action,
-            Instant now
+            Boolean mustVisit,
+            String note,
+            Instant createdAt
     ) {
-        this.id = new TripPlanOverrideId(trip.getId(), place.getId());
+        this.id = id;
         this.trip = trip;
         this.place = place;
         this.action = action;
-        this.createdAt = now;
+        this.mustVisit = mustVisit;
+        this.note = note;
+        this.createdAt = createdAt;
     }
 
-    public TripPlanOverrideId getId() {
+    public TripPlanOverrideEntity(
+            TripEntity trip,
+            PlaceEntity place,
+            TripPlanOverrideAction action,
+            Instant createdAt
+    ) {
+        this(UUID.randomUUID(), trip, place, action, null, null, createdAt);
+    }
+
+    public void changeAction(TripPlanOverrideAction action, Instant updatedAt) {
+        this.action = action;
+        this.createdAt = updatedAt;
+    }
+
+    public UUID getId() {
         return id;
     }
 
@@ -69,12 +92,15 @@ public class TripPlanOverrideEntity {
         return action;
     }
 
-    public Instant getCreatedAt() {
-        return createdAt;
+    public Boolean getMustVisit() {
+        return mustVisit;
     }
 
-    public void changeAction(TripPlanOverrideAction newAction, Instant now) {
-        action = newAction;
-        createdAt = now;
+    public String getNote() {
+        return note;
+    }
+
+    public Instant getCreatedAt() {
+        return createdAt;
     }
 }

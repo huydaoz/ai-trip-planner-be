@@ -1,0 +1,506 @@
+/* ==========================================================================
+   AI Trip Planner - Motion & Animation System
+   Web Animations API based animations with reduced-motion support
+   Inspired by DL_SoftUI_Dashboard
+   ========================================================================== */
+
+/* ---- Easing Functions ---- */
+:root {
+  --ease-standard: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-emphasized: cubic-bezier(0.2, 0, 0, 1);
+  --ease-decelerated: cubic-bezier(0, 0, 0.2, 1);
+  --ease-accelerated: cubic-bezier(0.4, 0, 1, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-bounce: cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+/* ---- Keyframe Animations ---- */
+
+/* Popover/Dropdown entrance */
+@keyframes fxPopoverIn {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Search results entrance */
+@keyframes fxSearchResultsIn {
+  from {
+    opacity: 0;
+    transform: scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Dialog entrance */
+@keyframes fxDialogIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Backdrop entrance */
+@keyframes fxBackdropIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Toast entrance */
+@keyframes fxToastIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Card stagger entrance */
+@keyframes fxCardIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Page transition */
+@keyframes fxPageIn {
+  from {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes fxPageOut {
+  from {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+}
+
+/* Ripple effect */
+@keyframes fxRipple {
+  from {
+    transform: scale(0);
+    opacity: 0.4;
+  }
+  to {
+    transform: scale(2.5);
+    opacity: 0;
+  }
+}
+
+/* Pulse for loading states */
+@keyframes fxPulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+/* Skeleton shimmer */
+@keyframes fxShimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+/* Counter reel */
+@keyframes fxCounterReel {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+/* Spin for loading */
+@keyframes fxSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Slide up/down */
+@keyframes fxSlideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+    max-height: 0;
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    max-height: 500px;
+  }
+}
+
+@keyframes fxSlideUp {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+    max-height: 500px;
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-10px);
+    max-height: 0;
+  }
+}
+
+/* Fade in/out */
+@keyframes fxFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fxFadeOut {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+/* Scale in/out */
+@keyframes fxScaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes fxScaleOut {
+  from {
+    opacity: 1;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+}
+
+/* ---- Animation Classes ---- */
+
+.fx-popover-in {
+  animation: fxPopoverIn var(--duration-normal) var(--ease-standard) forwards;
+}
+
+.fx-dialog-in {
+  animation: fxDialogIn var(--duration-normal) var(--ease-standard) forwards;
+}
+
+.fx-backdrop-in {
+  animation: fxBackdropIn var(--duration-fast) var(--ease-standard) forwards;
+}
+
+.fx-toast-in {
+  animation: fxToastIn var(--duration-normal) var(--ease-standard) forwards;
+}
+
+.fx-card-in {
+  animation: fxCardIn var(--duration-slower) var(--ease-spring) forwards;
+}
+
+.fx-page-in {
+  animation: fxPageIn var(--duration-normal) var(--ease-standard) forwards;
+}
+
+.fx-page-out {
+  animation: fxPageOut var(--duration-fast) var(--ease-accelerated) forwards;
+}
+
+.fx-ripple {
+  position: absolute;
+  border-radius: 50%;
+  background: currentColor;
+  pointer-events: none;
+  animation: fxRipple 480ms var(--ease-decelerated) forwards;
+}
+
+.fx-pulse {
+  animation: fxPulse 2s var(--ease-in-out) infinite;
+}
+
+.fx-shimmer {
+  background: linear-gradient(
+    90deg,
+    var(--surface) 25%,
+    var(--surface-hover) 50%,
+    var(--surface) 75%
+  );
+  background-size: 200% 100%;
+  animation: fxShimmer 1.5s var(--ease-in-out) infinite;
+}
+
+.fx-spin {
+  animation: fxSpin 1s linear infinite;
+}
+
+.fx-slide-down {
+  animation: fxSlideDown var(--duration-normal) var(--ease-standard) forwards;
+}
+
+.fx-slide-up {
+  animation: fxSlideUp var(--duration-fast) var(--ease-accelerated) forwards;
+}
+
+.fx-fade-in {
+  animation: fxFadeIn var(--duration-normal) var(--ease-standard) forwards;
+}
+
+.fx-fade-out {
+  animation: fxFadeOut var(--duration-fast) var(--ease-accelerated) forwards;
+}
+
+.fx-scale-in {
+  animation: fxScaleIn var(--duration-normal) var(--ease-standard) forwards;
+}
+
+.fx-scale-out {
+  animation: fxScaleOut var(--duration-fast) var(--ease-accelerated) forwards;
+}
+
+/* Stagger delays for card grids */
+.fx-stagger-1 { animation-delay: calc(var(--duration-fast) * 1); }
+.fx-stagger-2 { animation-delay: calc(var(--duration-fast) * 2); }
+.fx-stagger-3 { animation-delay: calc(var(--duration-fast) * 3); }
+.fx-stagger-4 { animation-delay: calc(var(--duration-fast) * 4); }
+.fx-stagger-5 { animation-delay: calc(var(--duration-fast) * 5); }
+.fx-stagger-6 { animation-delay: calc(var(--duration-fast) * 6); }
+.fx-stagger-7 { animation-delay: calc(var(--duration-fast) * 7); }
+.fx-stagger-8 { animation-delay: calc(var(--duration-fast) * 8); }
+
+/* ---- Counter Reel Component ---- */
+.fx-counter-reel {
+  display: inline-flex;
+  overflow: hidden;
+  vertical-align: baseline;
+  line-height: 1;
+}
+
+.fx-counter-reel-digit {
+  display: inline-flex;
+  flex-direction: column;
+}
+
+.fx-counter-reel-digit span {
+  display: block;
+  min-width: 0.6em;
+  text-align: center;
+}
+
+.fx-counter-reel-digit.animating span {
+  animation: fxCounterReel 560ms var(--ease-spring) forwards;
+}
+
+.fx-counter-reel-trail {
+  position: absolute;
+  opacity: 0.15;
+  pointer-events: none;
+}
+
+/* ---- Chart Drawing Animations ---- */
+@keyframes fxChartLineDraw {
+  from {
+    stroke-dashoffset: var(--stroke-length, 1000);
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes fxChartAreaFade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fxChartDotPop {
+  from {
+    transform: scale(0);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes fxChartBarGrow {
+  from {
+    transform: scaleY(0);
+    transform-origin: bottom;
+  }
+  to {
+    transform: scaleY(1);
+    transform-origin: bottom;
+  }
+}
+
+.fx-chart-line {
+  stroke-dasharray: var(--stroke-length, 1000);
+  stroke-dashoffset: var(--stroke-length, 1000);
+  animation: fxChartLineDraw 720ms var(--ease-decelerated) forwards;
+}
+
+.fx-chart-area {
+  animation: fxChartAreaFade 480ms var(--ease-standard) forwards;
+}
+
+.fx-chart-dot {
+  transform-origin: center;
+  animation: fxChartDotPop 180ms var(--ease-spring) forwards;
+}
+
+.fx-chart-bar {
+  transform-origin: bottom;
+  animation: fxChartBarGrow 560ms var(--ease-spring) forwards;
+}
+
+/* ---- Reduced Motion ---- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .fx-ripple,
+  .fx-counter-trail {
+    display: none !important;
+  }
+}
+
+[data-motion="reduced"] *,
+[data-motion="reduced"] *::before,
+[data-motion="reduced"] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+}
+
+/* ---- View Transitions ---- */
+@view-transition {
+  navigation: auto;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: var(--duration-normal);
+  animation-timing-function: var(--ease-standard);
+}
+
+::view-transition-old(root) {
+  animation-name: fxPageOut;
+}
+
+::view-transition-new(root) {
+  animation-name: fxPageIn;
+}
+
+/* ---- Focus Visible ---- */
+:focus:not(:focus-visible) {
+  outline: none;
+}
+
+:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-glow);
+  border-color: var(--form-focus);
+}
+
+/* ---- Scrollbar ---- */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--canvas);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--ink-subtle);
+  border-radius: var(--radius-full);
+  border: 2px solid var(--canvas);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--ink-muted);
+}
+
+::-webkit-scrollbar-corner {
+  background: var(--canvas);
+}
+
+/* ---- Selection ---- */
+::selection {
+  background: var(--accent-light);
+  color: var(--accent);
+}
+
+/* ---- Custom Properties for JS ---- */
+:root {
+  --fx-ease: var(--ease-standard);
+  --fx-duration-fast: var(--duration-fast);
+  --fx-duration-normal: var(--duration-normal);
+  --fx-duration-slow: var(--duration-slow);
+  --fx-duration-slower: var(--duration-slower);
+}
